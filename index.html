@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yellow Diamond - Brick Breaker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Welcome Screen -->
+    <div id="welcomeScreen" class="welcome-screen">
+        <div class="background-slider">
+            <div class="bg-slide active" style="background-image: url('photos/Rings-post-1.jpg');"></div>
+            <div class="bg-slide" style="background-image: url('photos/Rings-post-2.jpg');"></div>
+        </div>
+
+        <div class="welcome-content">
+            <div class="logo-section">
+                <img src="photos/download1.png" alt="Yellow Diamond Logo" class="game-logo">
+                <h1 class="game-title">Yellow Diamond Brick Breaker</h1>
+            </div>
+
+            <div class="avatar-selection">
+                <h2 class="selection-title">Choose Your Avatar</h2>
+                <div class="avatar-grid">
+                    <div class="avatar-card" data-avatar="butter">
+                        <div class="avatar-image-wrapper">
+                            <img src="photos/Butter-cookies-3d-scaled.jpg" alt="Butter Cookies">
+                        </div>
+                        <h3>Butter Cookies</h3>
+                        <p>Classic & Smooth</p>
+                    </div>
+
+                    <div class="avatar-card" data-avatar="choco">
+                        <div class="avatar-image-wrapper">
+                            <img src="photos/Choco-chip-cookies-3d-scaled.jpg" alt="Choco Chip Cookies">
+                        </div>
+                        <h3>Choco Chip Cookies</h3>
+                        <p>Rich & Delicious</p>
+                    </div>
+
+                    <div class="avatar-card" data-avatar="coconut">
+                        <div class="avatar-image-wrapper">
+                            <img src="photos/Coconut-cookies-3d-scaled.jpg" alt="Coconut Cookies">
+                        </div>
+                        <h3>Coconut Cookies</h3>
+                        <p>Tropical & Tasty</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="branding-footer">
+                <p>Purple Focus AI Labs</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div id="loadingScreen" class="loading-screen" style="display: none;">
+        <div class="loading-background">
+            <div class="product-showcase">
+                <img src="photos/kurves.jpg" alt="Kurves" class="floating-product product-1">
+                <img src="photos/nachos.jpg" alt="Nachos" class="floating-product product-2">
+                <img src="photos/Butter-cookies-3d-scaled.jpg" alt="Cookies" class="floating-product product-3">
+            </div>
+        </div>
+
+        <div class="loading-content">
+            <img src="photos/download1.png" alt="Yellow Diamond Logo" class="loading-logo">
+            <h2 class="loading-title">Loading Game...</h2>
+
+            <div class="loading-bar-container">
+                <div class="loading-bar" id="loadingBar"></div>
+            </div>
+
+            <div class="facts-section">
+                <h3>Did You Know?</h3>
+                <p id="factText" class="fact-text">Yellow Diamond was founded in 2003 in Indore, India</p>
+            </div>
+
+            <div class="loading-percentage" id="loadingPercentage">0%</div>
+        </div>
+    </div>
+
+    <!-- Game Container -->
+    <div class="game-container" id="gameContainer" style="display: none;">
+        <div class="game-background-overlay"></div>
+
+        <div class="game-header-section">
+            <div class="game-logo-container">
+                <img src="photos/download1.png" alt="Yellow Diamond Logo" class="game-screen-logo">
+            </div>
+            <div class="header">
+                <h1>Yellow Diamond Brick Breaker</h1>
+                <div class="score-board">
+                    <div class="score">Score: <span id="score">0</span></div>
+                    <div class="lives">Lives: <span id="lives">3</span></div>
+                    <div class="level">Level: <span id="level">1</span></div>
+                </div>
+            </div>
+            <div class="selected-avatar-display" id="selectedAvatarDisplay">
+                <img src="" alt="Selected Avatar" id="avatarImg">
+                <span id="avatarName"></span>
+            </div>
+        </div>
+
+        <div class="canvas-wrapper">
+            <!-- Cartoon doodles of kids enjoying snacks -->
+            <div class="doodle doodle-1">🧒🍪</div>
+            <div class="doodle doodle-2">👧🍫</div>
+            <div class="doodle doodle-3">👦🍟</div>
+            <div class="doodle doodle-4">👶🍩</div>
+            <div class="doodle doodle-5">😋</div>
+            <div class="doodle doodle-6">😄</div>
+
+            <!-- Snack doodles -->
+            <div class="snack-doodle snack-1">🍪</div>
+            <div class="snack-doodle snack-2">🍫</div>
+            <div class="snack-doodle snack-3">🥨</div>
+            <div class="snack-doodle snack-4">🍩</div>
+
+            <canvas id="gameCanvas"></canvas>
+        </div>
+
+        <div class="controls">
+            <div class="info">
+                <p><strong>Controls:</strong> Move mouse or use Arrow Keys (← →) / A & D Keys</p>
+                <p><strong>Start:</strong> Click to launch ball | <strong>Special:</strong> Hit golden bricks for power-ups! 💎</p>
+            </div>
+            <button id="startBtn" class="btn">Start Game</button>
+            <button id="pauseBtn" class="btn">Pause</button>
+            <button id="restartBtn" class="btn">Restart</button>
+        </div>
+
+        <div class="game-footer-branding">
+            <p>Purple Focus AI Labs</p>
+        </div>
+
+        <div id="gameOverlay" class="overlay hidden">
+            <div class="overlay-content">
+                <h2 id="overlayTitle">Game Over</h2>
+                <p id="overlayMessage">Your Score: <span id="finalScore">0</span></p>
+                <button id="overlayBtn" class="btn btn-large">Play Again</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Audio Elements -->
+    <audio id="bgMusic" loop>
+        <!-- Background music will be generated via Web Audio API -->
+    </audio>
+    <audio id="brickHitSound">
+        <!-- Brick hit sound will be generated via Web Audio API -->
+    </audio>
+    <audio id="powerUpSound">
+        <!-- Power-up sound will be generated via Web Audio API -->
+    </audio>
+
+    <script src="game.js"></script>
+</body>
+</html>
